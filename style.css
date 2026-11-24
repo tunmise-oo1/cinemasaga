@@ -79,3 +79,111 @@ body {
   cursor: pointer;
   display: none;
 }
+
+.home-section {
+  min-height: 100vh;
+  background-color: #121212;
+  background-image: linear-gradient(rgba(18, 18, 18, 0.6)), url('./hero.jpg');
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 4rem;
+}
+
+.hero-text {
+  max-width: 760px;
+  animation: herotextreveal 0.9s ease both;
+}
+
+.hero-header {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 5.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero-subtext {
+  max-width: 560px;
+  margin: 1.5rem auto 0;
+  color: #a9a9a9;
+  font-size: 1.05rem;
+}
+
+button {
+  font: inherit;
+}
+
+.cta-btn,
+.search-btn,
+.book-ticket-btn {
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-btn {
+  margin-top: 2rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 4px;
+  background: #e50914;
+  color: white;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: herotextreveal 0.9s ease both;
+}
+
+.cta-btn:hover,
+.search-btn:hover,
+.book-ticket-btn:hover {
+  background-color: #b20710;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(229, 9, 20, 0.25);
+
+
+}
+
+.search-section {
+  border-top: 1px solid #e514;
+  border-bottom: 1px solid #e514;
+  background: #121212;
+}
+
+.search-section,
+.movie-section,
+.showtime-section {
+  padding: 5rem 2vw;
+}
+
+.search-container,
+.now-showing-container,
+.coming-soon-container,
+.showtime-container {
+  width: min(100%, 1300px);
+  margin: 0 auto;
+}
+
+.search-bar {
+  max-width: 850px;
+  gap: 0.7rem;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  border-radius: 4px;
+  border: 1px solid rgba(169, 169, 169, 0.4);
+  outline: 0;
+  background: #121212;
+  color: #a9a9a9;
+  transition: 0.25s ease, ;
+}
