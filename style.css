@@ -13,6 +13,24 @@ body {
   overflow-x: hidden;
 }
 
+.header-title,
+.hero-header,
+.now-showing-header h1,
+.coming-soon-header,
+.showtime-header h1,
+.movie-title,
+.modal-info h2,
+.booking-header,
+.footer h4,
+.footer h3,
+.showtime-day {
+  font-family: INTER sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+}
+
+
 .header {
   display: flex;
   width: 100%;
@@ -178,6 +196,7 @@ button {
 }
 
 .search-input {
+  min-width: 0;
   flex: 1;
   padding: 0.9rem 1rem;
   border-radius: 4px;
@@ -186,4 +205,23 @@ button {
   background: #121212;
   color: #a9a9a9;
   transition: 0.25s ease, ;
+}
+
+.search-input:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
+
+}
+
+.search-input::placeholder {
+  color: rgba(169, 169, 169, 0.6);
+
+}
+
+.search-btn,
+.book-ticket-btn {
+  color: white;
+  border-radius: 4px;
+  padding: 0.9em;
+
 }
