@@ -427,3 +427,12 @@ button {
   color: #e50914;
   text-align: center
 }
+
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  text-align: center;
+  border-top: 1px solid rgba(169, 169, 169, 0.2);
+
+}
