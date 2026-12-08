@@ -59,6 +59,7 @@ body {
 
 .nav-menu {
   gap: 1.6rem;
+  display: flex;
 }
 
 .menu-item a {
@@ -76,10 +77,10 @@ body {
   right: 0;
   left: 0;
   bottom: -0.35rem;
-  transform: translate();
+  transform: scaleX(0);
   height: 2px;
   scale: x(0);
-  transition: transform;
+  transition: transform 0.25s ease;
   background: #e50914;
   content: '';
 }
@@ -375,7 +376,7 @@ button {
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: #a0a0a0a;
+  background: #a0a0a0;
 }
 
 .footer {
@@ -448,6 +449,8 @@ button {
   display: none;
   padding: 2rem auto;
   color: rgba(10, 10, 10, 0.92);
+  z-index: 2000;
+  inset: 0;
 }
 
 .modal-content {
@@ -724,4 +727,136 @@ button {
     transform: translateY(0);
   }
 
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5)
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+@keyframes pulseSeat {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 30, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 0 6px rgba(229, 9, 30, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 30, 0);
+  }
+
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.9rem 1rem;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(169, 169, 169, 0.2);
+    background: black;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .hero-header {
+    font-size: 3.5rem;
+  }
+
+  .modal-body {
+    flex-direction: column;
+  }
+
+  .modal-poster {
+    width: min(100%, 260px);
+    margin: 0 auto;
+  }
+
+  .seating-chart {
+    gap: 0.3rem;
+  }
+
+  .showtime-list,
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .search-bar,
+  .booking-summary,
+  .seat-legend {
+    flex-direction: column;
+  }
+
+  .search-btn,
+  .search-input,
+  .book-ticket-btn {
+    width: 100%;
+  }
+
+  .hero-header {
+    font-size: 2.4rem;
+  }
+
+  .search-section,
+  .movie-section,
+  .showtime-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .modal-body,
+  .seating-container,
+  .booking-summary {
+    padding: 1.2rem;
+  }
 }
