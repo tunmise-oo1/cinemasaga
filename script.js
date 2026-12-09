@@ -120,7 +120,7 @@ const moviesData = {
 const ticketprice = 10.25
 let selectedmovie;
 let selectedseats;
-let selectedshowtime;
+let selectedshowtime = {};
 
 const hamburger = document.querySelector('.menu-icon')
 const navmenu = document.querySelector('.nav-menu')
@@ -128,14 +128,92 @@ const moviemodal = document.querySelector('.movie-modal')
 const bookingmodal = document.querySelector('.booking-modal')
 const moviesearch = document.querySelector('.movie-search')
 
-document.addEventListener('DOMcontentloaded', () => {
+document.addEventListener('DOMoCntentloaded', () => {
   setupnavigation()
+  loadmovies()
+
 })
 
-function setupnavigation(params) {
+function setupnavigation() {
   hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active')
     navmenu.classList.toggle('active')
   })
 
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (a) => {
+      a.preventDefault()
+      const target = document.querySelector(this.getAttribute('href'))
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        })
+      }
+
+      hamburger.classList.remove('active')
+      navmenu.classList.remove('active')
+    })
+  })
+
+}
+
+function loadmovies() {
+  const nowshowinggrid = document.querySelector('#nowshowinggrid')
+  const comingsoongrid = document.querySelector('#comingsoongrid')
+
+  nowshowinggrid.innerHTML = moviesData.nowShowing.map(movie => { })
+  comingsoongrid.innerHTML = moviesData.comingSoon.map(movie => { })
+}
+
+function createmoviecard(movie) {
+  const starnum = number(movie.rating)
+  const stars = '&starf;'.repeat(Math.floor(starnum / 2)) + '&star;'.repeat(5 - Math.floor(starnum) / 2)
+  return `
+  
+  <div class="movie-card">
+    <div class="movie-poster">
+      <img src="${movie.poster}" alt="${movie.title}">
+        <div class="movie-overlay"></div>
+    </div>
+    <div class="movie-info">
+      <h3 class="movie-title">${movie.title}</h3>
+      <p class="movie-genre">${movie.genre}</p>
+      <div class="movie-rating">
+        <span class="rating-stars">${stars}</span>
+        <span class="rating-text">${movie.rating}</span>
+      </div>
+      <p class="movie-description">${movie.description}</p>
+    </div>
+  </div>
+  `
+}
+
+function createcomingsooncard(movie) {
+  const starnum = number(movie.rating)
+  const stars = '&starf;'.repeat(Math.floor(starnum / 2)) + '&star;'.repeat(5 - Math.floor(starnum) / 2)
+  return `
+  
+  <div class="movie-card">
+    <div class="movie-poster">
+      <img src="${movie.poster}" alt="${movie.title}">
+        <div class="movie-overlay"></div>
+    </div>
+    <div class="movie-info">
+      <h3 class="movie-title">${movie.title}</h3>
+      <p class="movie-genre">${movie.genre}</p>
+      <div class="movie-rating">
+        <span class="rating-text">${movie.releaseDate}</span>
+      </div>
+      <p class="movie-description">${movie.description}</p>
+    </div>
+  </div>
+  `
+}
+
+function openmoviemodal(movieid) {
+  const movie = moviesData.nowshowing.find(m => m.id === movieid)
+
+  if (!movie) return
+  selectedmovie = movie
 }
