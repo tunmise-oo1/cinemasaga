@@ -171,7 +171,7 @@ function createmoviecard(movie) {
   const stars = '&starf;'.repeat(Math.floor(starnum / 2)) + '&star;'.repeat(5 - Math.floor(starnum) / 2)
   return `
   
-  <div class="movie-card">
+  <div class="movie-card" onclick="openMovieModal(${movie.id})">
     <div class="movie-poster">
       <img src="${movie.poster}" alt="${movie.title}">
         <div class="movie-overlay"></div>
@@ -215,5 +215,19 @@ function openmoviemodal(movieid) {
   const movie = moviesData.nowshowing.find(m => m.id === movieid)
 
   if (!movie) return
-  selectedmovie = movie
+  selectedmovie = movie;
+
+  document.querySelector('#modalPoster').src = movie.poster
+  document.querySelector('#modalTitle').innerText = movie.title
+  document.querySelector('#modalGenre').innerText = movie.genre
+  document.querySelector('#modalDescription').innerText = movie.description
+  document.querySelector('#modalDuration').innerText = movie.duration
+  document.querySelector('#modalRating').innerText = movie.rating
+
+  const showtimeButton = document.querySelector('.showtimeButtons');
+  showtimeButton.innerHTML = movie.showtimes.map(time =>
+    `<button class="showtime-btn" onclick="selectShowtime(${time})">${time}</button>`).join('')
+
+
+  moviemodal.style.display = 'block'
 }
